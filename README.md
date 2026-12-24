@@ -7,7 +7,7 @@
 | 技能 | 何时使用 | 试用示例 |
 | --- | --- | --- |
 | [horizon-brief](skills/horizon-brief/SKILL.md) | 用 5–10 分钟读懂一个值得探索的问题，结合一手证据和反例形成判断 | `$horizon-brief 写一篇试稿，探讨自动配音普及后哪些工作会变得更重要。` |
-| [work-blindspots](skills/work-blindspots/SKILL.md) | 在做事时发现能改变做法的专业知识、可迁移原理和延伸机会 | `$work-blindspots 我要让镜头依次扫过十张图卡，怎样方便后期调整节奏？` |
+| [work-blindspots](skills/work-blindspots/SKILL.md) | 讨论时拓展思路，执行时专注交付和验证 | `$work-blindspots 我要让镜头依次扫过十张图卡，怎样方便后期调整节奏？` |
 
 ## 其他个人技能
 
@@ -49,7 +49,9 @@ foreach ($dir in Get-ChildItem -LiteralPath 'skills' -Directory) {
 
 新开会话后用表格中的示例试用。定时推送需要另行设置。希望跨项目主动补盲时，可在个人全局 `AGENTS.md` 中追加以下规则，保留原有指令。
 
-> 新的实际任务开始时主动读取并应用 $work-blindspots。优先结合现场介绍能增加选择的专业方法、原理或机会。有价值时自然带出，无增量时直接完成。简单操作和闲聊无需额外步骤。
+> 工作中默认应用 work-blindspots。按每个问题还有哪些选择未定来调整深度。探索和讨论时主动提出值得考虑的新思路、反例和取舍，决策时给出建议及依据。方案已定就专注执行和验证，验收时突出结果与限制。遇到影响成本、范围、体验或风险的新取舍，只展开需要用户决定的部分。自然融入回答，不标阶段、不加固定栏目。准备主动解释知识点、用户反馈熟悉程度或展示新能力时，按 ~/.codex/skills/work-blindspots/SKILL.md 查记相关知识点。已知基础跳过，要求重讲时照讲。
+
+两个技能各带一份相同的 `scripts/knowledge.py`，需要 Python 3.9+。按[共用规范](skills/work-blindspots/references/共用规范.md)按需查询和更新本地记录。不会后台监听其他软件。用 `python -X utf8 -m unittest discover -s tests -v` 验证判断逻辑及两份文件的一致性。
 
 ## 迭代与隐私
 
