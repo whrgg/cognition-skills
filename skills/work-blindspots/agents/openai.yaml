@@ -1,0 +1,4 @@
+interface:
+  display_name: "实时认知补盲"
+  short_description: "结合手头任务，发现有用的专业方法、底层原理与跨领域机会"
+  default_prompt: "使用 $work-blindspots 完成当前任务，顺带指出一个能拓展我思路的专业方法或新选择。"

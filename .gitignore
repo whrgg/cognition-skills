@@ -1,0 +1,11 @@
+/cognition/
+/state/
+/history/
+/backups/
+.codex/
+.env*
+*.pem
+*.key
+__pycache__/
+.DS_Store
+Thumbs.db

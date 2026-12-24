@@ -1,0 +1,4 @@
+interface:
+  display_name: "认知边界探索"
+  short_description: "生成一篇有一手依据、能独立读完的中文跨行业深度日报"
+  default_prompt: "使用 $horizon-brief 写今天的认知探索报告。"
