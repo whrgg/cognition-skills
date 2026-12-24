@@ -1,0 +1,38 @@
+.arlab{container-type:inline-size;min-width:0;position:relative;background:#fffef8;color:#163037;padding:clamp(13px,2vw,25px);border:1px solid #d9e4db;border-radius:18px;font:15px/1.7 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+.arlab *{box-sizing:border-box;min-width:0;letter-spacing:normal}
+.arlab .ar-kicker{color:#06755e;font-size:12px;font-weight:750;letter-spacing:.08em}
+.arlab h3{margin:5px 0 7px;font-size:clamp(18px,3cqw,24px);line-height:1.4;font-weight:720;color:#142f36}
+.arlab p{font:inherit;color:#495f60;margin:5px 0 10px}
+.arlab .ar-tools,.arlab .ar-marks,.arlab .ar-key,.arlab .ar-title,.arlab .ar-times{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.arlab .ar-tools{margin:15px 0 8px}
+.arlab button,.arlab select{font-weight:600;line-height:1.45;font-family:inherit;font-size:14px;min-height:36px;border:1px solid #bdd5cb;color:#076450;border-radius:8px;padding:6px 12px;background:white;cursor:pointer;white-space:normal}
+.arlab [data-x=go],.arlab .ar-marks .ar-hot,.arlab button:not(:disabled):hover{background:#076853;color:#fff;border-color:#076853}
+.arlab [data-x=go]:hover{background:#034d40}
+.arlab button:disabled{opacity:.5;cursor:default}
+.arlab .ar-clock,.arlab .ar-numbers,.arlab .ar-read,.arlab .ar-times{font:13px/1.6 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.arlab .ar-clock{margin-left:auto;color:#135147;font-size:14px}
+.arlab .ar-title,.arlab .ar-times{justify-content:space-between}
+.arlab .ar-title{margin:12px 0 6px;font-size:15px;font-weight:680}
+.arlab .ar-title span,.arlab .ar-marks p,.arlab .ar-key,.arlab .ar-read,.arlab .ar-times{font-size:13px;color:#536b69;font-weight:400}
+.arlab .ar-plot{position:relative;border-radius:8px;overflow:hidden}
+.arlab canvas{width:100%;height:104px;display:block}
+.arlab canvas.ar-spec{height:148px}
+.arlab .ar-plot i{position:absolute;top:0;bottom:0;width:2px;background:#ff883e;box-shadow:0 0 2px #412000;pointer-events:none}
+.arlab .ar-plot i:before{content:"";display:block;width:10px;height:8px;margin-left:-4px;clip-path:polygon(0 0,100% 0,50% 100%);background:#ff883e}
+.arlab .ar-plot canvas{cursor:crosshair;touch-action:pan-y}
+.arlab .ar-times{margin-top:2px;gap:0}
+.arlab input.ar-range{width:100%;height:20px;margin:0;display:block;accent-color:#db662c;cursor:ew-resize}
+.arlab .ar-key{justify-content:flex-end;margin:4px 0}
+.arlab .ar-key b{width:108px;height:9px;border-radius:3px;background:linear-gradient(90deg,#0f1f2c,#164453,#119694,#7ddcb9,#fbd682,#ff874a)}
+.arlab .ar-marks{font-size:14px}
+.arlab .ar-marks p{width:100%;margin:0}
+.arlab .ar-marks button{font-weight:500;font-size:13px;min-height:32px;padding:4px 9px}
+.arlab canvas.ar-zoom{height:96px;border-radius:8px;background:#e7f3ec}
+.arlab .ar-numbers{background:#eff4f1;font-size:14px;white-space:pre-wrap;padding:8px 10px;margin:6px 0;border-radius:6px}
+.arlab .ar-explain{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:16px 0 5px;border-top:1px solid #d2e0db;padding-top:16px}
+.arlab .ar-explain strong{font-size:16px}
+.arlab details{border:0;border-top:1px solid #d2e0db;background:transparent;border-radius:0;padding:9px 0;margin:0}
+.arlab details summary{font-weight:620;color:#0b6957;cursor:pointer;padding:0}
+.arlab .ar-error{color:#962f16}
+@container(max-width:580px){.arlab .ar-explain{grid-template-columns:auto;gap:8px}.arlab .ar-title span{font-size:12px}.arlab .ar-tools{gap:5px}.arlab .ar-tools button{padding:5px 9px}.arlab .ar-clock{margin-left:0}.arlab .ar-times{font-size:11px}.arlab .ar-read,.arlab .ar-numbers{font-size:12px}.arlab .ar-numbers{min-height:58px}.arlab .ar-read{min-height:40px}}
+

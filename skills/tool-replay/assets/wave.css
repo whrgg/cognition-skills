@@ -1,0 +1,53 @@
+.iwave{container-type:inline-size;min-width:0;border:1px solid #d8e3ea;border-radius:11px;padding:12px 14px;background:white;color:#20334b;overflow-wrap:anywhere;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+.iwave *{box-sizing:border-box;min-width:0}
+.iwave .iw-head,.iwave .iw-bar,.iwave .iw-note,.iwave .iw-times,.iwave .iw-readings,.iwave .iw-note span{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.iwave .iw-head,.iwave .iw-note,.iwave .iw-times{justify-content:space-between}
+.iwave .iw-head strong{font-size:15px;color:#1d3551;line-height:1.5}
+.iwave .iw-head span,.iwave .iw-note{font-size:12px;color:#53667a}
+.iwave .iw-bar{margin:7px 0;gap:6px}
+.iwave .iw-bar button{padding:5px 10px;line-height:1.4;font-size:13px;min-height:30px;font-weight:600;border:1px solid #c8d9e1;color:#304863;border-radius:7px;background:#fff;cursor:pointer}
+.iwave .iw-bar .iw-play{background:#076d60;color:white;border-color:#076d60;min-width:68px}
+.iwave .iw-bar button[aria-pressed=true]{background:#e5f5ef;border-color:#96c2b6;color:#086953}
+.iwave .iw-bar button:not(:disabled):hover{border-color:#086955}
+.iwave .iw-clock,.iwave .iw-axis,.iwave .iw-readings b,.iwave .iw-times{font:13px/1.4 Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.iwave .iw-clock{margin-right:auto;color:#116958}
+.iwave .iw-board{display:grid;grid-template-columns:49px minmax(0,1fr);background:#102339;border-radius:7px;overflow:hidden;padding:5px 6px 5px 0}
+.iwave .iw-axis{position:relative;color:#d0deed;font-size:10px}
+.iwave .iw-axis span{position:absolute;right:6px}
+.iwave .iw-axis span:nth-child(1){top:17px;font:11px "Microsoft YaHei",sans-serif}
+.iwave .iw-axis span:nth-child(2){top:51px}
+.iwave .iw-axis span:nth-child(3){top:91px}
+.iwave .iw-axis span:nth-child(4){bottom:0}
+.iwave .iw-plots{position:relative;cursor:crosshair;touch-action:pan-y;display:flex;flex-direction:column-reverse;overflow:hidden}
+.iwave .iw-plots canvas{width:100%;height:50px;display:block}
+.iwave .iw-plots .iw-spectrum{height:94px;border-top:1px solid #456378}
+.iwave .iw-plots i{position:absolute;inset:0 auto 0 0;width:2px;background:#ff9752;pointer-events:none}
+.iwave .iw-plots i:before{content:"";position:absolute;left:-4px;top:0;border:5px solid transparent;border-top:8px solid #ff9752}
+.iwave .iw-status{position:absolute;inset:0;display:grid;place-items:center;color:#e9f5f5;background:#102339e0}
+.iwave .iw-status[hidden],.iwave audio[hidden]{display:none!important}
+.iwave .iw-times{margin:3px 4px 0 48px;font-size:11px;color:#3b536b}
+.iwave .iw-seek{display:block;width:calc(100% - 42px);margin:0 0 0 42px;accent-color:#127c72;height:14px;cursor:ew-resize}
+.iwave .iw-readings{color:#48607b;margin:6px 0;gap:2px 18px;font-size:13px}
+.iwave .iw-readings b{color:#145e52;font-weight:bold}
+.iwave .iw-note{line-height:1.55}
+.iwave .iw-note span{gap:5px;font-size:11px}
+.iwave .iw-note i{display:inline-block;background:linear-gradient(90deg,#0d1e30,#123950,#187582,#3dc8ab,#f8dd8c,#ff8148);width:72px;height:8px;border-radius:2px}
+.iwave details{border-top:1px solid #e4eaf1;margin-top:7px;padding:7px 0 0}
+.iwave details summary{padding:0;background:none;cursor:pointer;list-style:none;color:#195f86;font-size:13px;font-weight:600}
+.iwave details summary:before{content:'＋ ';font-weight:bold}.iwave details[open] summary:before{content:'− '}
+.iwave details p{font-size:13px;line-height:1.7;color:#455d76;margin:7px 0 0}
+@container(max-width:490px){
+ .iwave .iw-bar{display:grid;grid-template-columns:auto 1fr auto auto;gap:5px}
+ .iwave .iw-clock{grid-row:1;grid-column:1/-1;font-size:13px}
+ .iwave .iw-bar button{padding:5px 7px;font-size:12px}
+ .iwave .iw-mode:nth-of-type(2){grid-column:3}
+ .iwave .iw-times span:nth-child(2){display:none}
+ .iwave .iw-head{gap:0}
+ .iwave .iw-readings{font-size:12px;gap:3px 8px}
+ .iwave .iw-readings b{font-size:12px}
+ .iwave .iw-note,.iwave .iw-head span{font-size:11px}
+ .iwave .iw-head strong{font-size:14px}
+ .iwave details summary{font-size:12px}
+ .iwave .iw-readings span{white-space:nowrap}
+}
+.iwave .iw-track{display:flex;align-items:center;gap:5px}.iwave .iw-track span{font-size:11px;color:#54687c;text-align:center;width:37px}.iwave .iw-track .iw-seek{margin:0}

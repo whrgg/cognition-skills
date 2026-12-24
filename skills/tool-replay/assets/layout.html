@@ -1,0 +1,45 @@
+<header class="top"><div class="wrap topin"><div class="brand"><i class="mark"><i></i><i></i><i></i></i>制作回放</div>
+<nav class="tabs" aria-label="页面导航"><button data-tab="log">调用记录</button><button data-tab="sync">镜头同步</button><button data-tab="files">工程与来源</button></nav>
+<div class="right"><button class="plain" id="about" aria-label="记录范围" title="查看记录范围"><i data-i="info"></i><span>记录范围</span></button><button class="export" id="export"><i data-i="download"></i><span>导出 JSON</span></button></div></div></header>
+<main class="wrap">
+<div data-view="log">
+<header class="hero">
+<div class="intro"><div class="overline"><i class="blip"></i><span id="byline"></span></div>
+<h1><span id="headline"></span><em id="stat"></em></h1>
+<p id="intro"></p><div class="buttons"><button class="primary" id="tour"><i data-i="play"></i><span id="startTour">逐步演示通讯</span></button><button hidden class="soft" id="errorDemo"><i data-i="fork"></i>查看异常记录</button></div></div>
+<button class="poster" data-watch="0" aria-label="播放预览" hidden><img id="cover" alt="项目封面"><span class="filmplay"><i data-i="play"></i></span><span class="onfilm"></span></button><div class="abstract" id="overview"></div>
+</header>
+<div class="note"><i data-i="info"></i><span id="hint"></span><button id="trackJob" hidden>追踪同一个任务号 →</button></div>
+<div class="page-wrapper" id="logarea"><aside class="sidebar"><div class="eyebrow">制作阶段 <small>调用数</small></div><nav id="sections"></nav>
+<div class="sidebottom"><button class="plain" data-tab="sync"><i data-i="video"></i>画面与字幕对照</button><button class="plain" data-tab="files"><i data-i="folder"></i>脚本和工程文件</button></div><p class="dim" id="timeNote"></p></aside>
+<div class="content">
+<section class="toolstrip"><div class="searchrow"><label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="搜索请求、命令、返回值或解释" aria-label="搜索调用记录"><kbd>/</kbd></label><button class="soft" id="expand"><i data-i="unfold"></i><span>展开全部</span></button></div>
+<div class="filters" id="filters"></div></section>
+<div id="list"></div></div></div></div>
+<div data-view="sync" hidden>
+<div class="sectiontitle"><div><div class="overline" id="fps"></div><h2>画面与制作步骤</h2></div><span class="dim" id="duration"></span></div>
+<div class="examples" id="videoExamples"></div>
+<div class="studio"><div class="deck card">
+<div class="boxhead"><b>成片预览</b><code id="tc"></code></div>
+<div class="videoarea"><video id="movie" playsinline preload="none" aria-label="成片预览"></video></div>
+<div class="wave"><canvas id="wave" height="64" width="600" aria-hidden="true"></canvas><input id="scrub" aria-label="按帧拖动视频" type="range" min="0" max="0" value="0"></div>
+<div class="transport"><button id="playSwitch"></button><button id="prevF" aria-label="上一帧" title="上一帧"><i data-i="prev"></i>上一帧</button><button id="nextF" aria-label="下一帧" title="下一帧">下一帧<i data-i="next"></i></button><span class="spacer"></span><button id="muteSwitch"></button><label><span>倍速 </span><select aria-label="播放速度" id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="zoomSwitch" title="全屏" aria-label="全屏"></button></div><div class="key" id="waveHint">拖动时间轴定位，左右方向键逐帧查看。</div>
+</div>
+<div class="card inspector"><div class="boxhead"><b>当前帧的工程数据</b><span class="tag blue" id="chapter"></span></div>
+<div class="probed"><div class="mono" id="lineno"></div><h3 id="caption"></h3><div class="dim" id="srtid"></div></div>
+<div class="values" id="frameInfo"></div>
+<div class="tracktitle"><b>局部时间轴</b><small>拖动波形看指针移动</small></div><canvas width="460" height="104" id="strip" role="img" aria-label="当前台词的字音、字幕与画面帧范围"></canvas>
+<details class="rowjson"><summary>查看当前时间轴数据</summary><pre id="rowcode"></pre></details>
+<div class="links" id="videoLinks"></div></div></div>
+<section class="card wordlab" hidden><div class="boxhead"><b>从一次回传到成片</b></div><div id="lab" class="labgrid"></div></section>
+<section class="card chapters" hidden><div class="boxhead"><b>按章节定位</b><span id="chapterCount"></span></div><div id="chapterGrid"></div></section></div>
+<div data-view="files" hidden>
+<div class="sectiontitle"><div><div class="overline"><i class="blip"></i> 交付核对 <span>/</span> 本地工程</div><h2>对照脚本和结果</h2></div><button class="primary" data-tab="sync"><i data-i="play"></i>看成片预览</button></div>
+<div class="facts card" id="counts"></div>
+<div class="filebox card"><div class="boxhead"><b>工程文件浏览器</b><button id="savefile" class="soft"><i data-i="download"></i>保存当前文件</button></div><div class="filegrid"><div id="filesNav"></div><div class="source"><div id="fileinfo"></div><pre id="source"></pre></div></div></div>
+<div class="card provenance" id="provenance"></div></div>
+</main>
+<footer class="wrap"><span></span><button id="topBtn">回到顶部 ↑</button></footer>
+<div id="guide" class="walknav" hidden aria-label="逐条导览"><div id="tourLine"></div><span id="tourPos"></span><b id="tourTitle"></b><button id="tourAuto">自动</button><button id="tourPrev">上一条</button><button id="tourNext">下一条 →</button><button aria-label="退出导览" id="tourStop">×</button></div>
+
+<dialog id="modal"><div id="inner"></div></dialog><div id="toast" role="status"></div>
