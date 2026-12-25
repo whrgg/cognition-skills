@@ -1,4 +1,4 @@
 interface:
   display_name: "实时认知补盲"
-  short_description: "讨论时主动拓展思路和比较取舍，执行时专注交付与验证"
-  default_prompt: "使用 $work-blindspots 在讨论时提出新视角，在方案确定后专注执行。"
+  short_description: "各类非简单任务中主动检查关键遗漏，有实质帮助时及时提醒"
+  default_prompt: "使用 $work-blindspots 检查我可能遗漏的前提和更好的做法，有实质帮助时及时指出并在授权内落实。"

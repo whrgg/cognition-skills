@@ -7,7 +7,7 @@
 | 技能 | 何时使用 | 试用示例 |
 | --- | --- | --- |
 | [horizon-brief](skills/horizon-brief/SKILL.md) | 用 5–10 分钟读懂一个值得探索的问题，结合一手证据和反例形成判断 | `$horizon-brief 写一篇试稿，探讨自动配音普及后哪些工作会变得更重要。` |
-| [work-blindspots](skills/work-blindspots/SKILL.md) | 讨论时拓展思路，执行时专注交付和验证 | `$work-blindspots 我要让镜头依次扫过十张图卡，怎样方便后期调整节奏？` |
+| [work-blindspots](skills/work-blindspots/SKILL.md) | 每轮检查非简单请求，只在关键遗漏影响判断时提醒 | `$work-blindspots 我要让镜头依次扫过十张图卡，怎样方便后期调整节奏？` |
 
 ## 其他个人技能
 
@@ -47,9 +47,13 @@ foreach ($dir in Get-ChildItem -LiteralPath 'skills' -Directory) {
 }
 ```
 
-新开会话后用表格中的示例试用。定时推送需要另行设置。希望跨项目主动补盲时，可在个人全局 `AGENTS.md` 中追加以下规则，保留原有指令。
+新开会话后用表格中的示例试用。定时推送需要另行设置。希望跨项目主动补盲时，将以下规则加入个人全局 `AGENTS.md`。已有补盲入口时只替换该段，保留其他指令。
 
-> 工作中默认应用 work-blindspots。按每个问题还有哪些选择未定来调整深度。探索和讨论时主动提出值得考虑的新思路、反例和取舍，决策时给出建议及依据。方案已定就专注执行和验证，验收时突出结果与限制。遇到影响成本、范围、体验或风险的新取舍，只展开需要用户决定的部分。自然融入回答，不标阶段、不加固定栏目。准备主动解释知识点、用户反馈熟悉程度或展示新能力时，按 ~/.codex/skills/work-blindspots/SKILL.md 查记相关知识点。已知基础跳过，要求重讲时照讲。
+> 每轮对所有非简单请求主动读取并应用个人技能 work-blindspots/SKILL.md（位于 CODEX_HOME 的 skills 目录，默认 ~/.codex/skills），不限领域、项目、阶段或其他技能。正文已在上下文可直接用，缺失则重读。只有目标明确、低风险、无需实质取舍且没有重要隐含前提的简单问题或操作才跳过；按实际影响判断，不看字数。拿不准时静默检查。
+>
+> 回答或执行前独立检查目标、假设、证据与替代路径；关键投入前、出现新证据或反复返工时重新判断。发现会改变决策、路径、验收标准或打开新可能的遗漏时，在失去选择前简短指出影响和下一步，再在授权内继续。没有实质增益就直接完成，不报告检查过程，不重复提醒。
+
+升级时注意：上面的安装命令会跳过同名目录。请先备份并对比本地 `work-blindspots`，合并新版 `SKILL.md` 和 `agents/openai.yaml`，再同步全局入口并新开会话。
 
 两个技能各带一份相同的 `scripts/knowledge.py`，需要 Python 3.9+。按[共用规范](skills/work-blindspots/references/共用规范.md)按需查询和更新本地记录。不会后台监听其他软件。用 `python -X utf8 -m unittest discover -s tests -v` 验证判断逻辑及两份文件的一致性。
 
